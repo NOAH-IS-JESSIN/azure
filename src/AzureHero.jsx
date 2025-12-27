@@ -1,0 +1,422 @@
+import React, { useState, useEffect } from 'react';
+import { MapPin, Globe, Moon, Sun, Utensils, Wine, PlusCircle, Star, ChevronDown, Phone, Instagram, Facebook } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+const AzureHero = () => {
+  const [activeCategory, setActiveCategory] = useState('lounge');
+  const [expandedItem, setExpandedItem] = useState(null);
+  const [lang, setLang] = useState('en');
+  const [currentImage, setCurrentImage] = useState(""); 
+  const [scrolled, setScrolled] = useState(false);
+
+  // Handle Scroll for Navbar Styling
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Parallax Mouse State
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const handleMouseMove = (e) => {
+    const { innerWidth, innerHeight } = window;
+    const x = (e.clientX - innerWidth / 2) / 100; 
+    const y = (e.clientY - innerHeight / 2) / 100;
+    setMousePosition({ x, y });
+  };
+
+  // CATEGORY DEFAULTS
+  const categories = [
+    { id: 'breakfast', icon: <Sun size={20} />, defaultImg: "https://images.unsplash.com/photo-1542846468-f06bb82b8288?w=1200&auto=format&fit=crop&q=80" },
+    { id: 'lunch', icon: <Utensils size={20} />, defaultImg: "https://images.unsplash.com/photo-1544025162-d76690b6d012?w=1200&auto=format&fit=crop&q=80" },
+    { id: 'lounge', icon: <Moon size={20} />, defaultImg: "https://images.unsplash.com/photo-1510076857177-7470076d4098?w=1200&auto=format&fit=crop&q=80" },
+  ];
+
+  useEffect(() => {
+    const cat = categories.find(c => c.id === activeCategory);
+    setCurrentImage(cat.defaultImg);
+  }, [activeCategory]);
+
+  const t = {
+    en: {
+      location: "Sweifih, Amman",
+      book: "Book Table",
+      menu: "Menu",
+      hero_sub: "AMMAN",
+      tagline: "The Art of Sky Dining",
+      desc: "Experience Amman's skyline with unmatched elegance.",
+      scroll: "Scroll to Explore",
+      cats: { breakfast: "Morning", lunch: "Dining", lounge: "Lounge" },
+      items: {
+        breakfast: [
+          { name: "Halloumi Manakish", pair: "Turkish Coffee", price: "3.50", img: "https://bistrobadia.de/wp-content/uploads/2022/07/manakish-halloumi-tomate-1.jpg" },
+          { name: "Maqdoos Fatteh", pair: "Fresh Orange Juice", price: "4.25", img: "https://tiffinandteaofficial.com/wp-content/uploads/2024/07/281122_71-2.jpg" },
+          { name: "Turkish Coffee", pair: "Date Cake", price: "3.00", img: "https://images.unsplash.com/photo-1661685249316-a06e692e1cb2?w=500&auto=format&fit=crop" }
+        ],
+        lunch: [
+          { name: "Ribeye Steak", pair: "Cabernet Sauvignon", price: "28.00", img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&auto=format&fit=crop" },
+          { name: "Azure Burger", pair: "Smoked Mojito", price: "14.00", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&auto=format&fit=crop" },
+          { name: "Chicken Alfredo", pair: "White Wine", price: "12.00", img: "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=800&auto=format&fit=crop" }
+        ],
+        lounge: [
+          { name: "Signature Shisha", pair: "Moroccan Tea", price: "12.00", img: "https://images.unsplash.com/photo-1662805522314-d316b95046b1?w=500&auto=format&fit=crop" },
+          { name: "San Sebastian", pair: "Iced Latte", price: "6.00", img: "https://media.istockphoto.com/id/1837318602/photo/san-sebastian-cheesecake-close-up-photo.jpg?s=612x612&w=0&k=20&c=U3txjb-p5woNhzvzBtK8dDJnWYqasiRgGFV7pB6aauU=" },
+          { name: "Mojito", pair: "Fruit Platter", price: "5.00", img: "https://images.unsplash.com/photo-1546171753-97d7676e4602?w=500&auto=format&fit=crop" }
+        ]
+      },
+      pairingText: "Chef recommends pairing with:",
+      footer: {
+        powered: "Powered by",
+        agency: "Mawqeijo",
+        rights: "© 2025 Azure Amman. All rights reserved."
+      }
+    },
+    ar: {
+      location: "الصويفية، عمان",
+      book: "احجز الآن",
+      menu: "المنيو",
+      hero_sub: "عــمّــان",
+      tagline: "فخامة الإطلالة والجو",
+      desc: "عيش أجواء عمان من فوق بمستوى ثاني.",
+      scroll: "اكتشف المنيو",
+      cats: { breakfast: "ترويقة", lunch: "غدا وعشا", lounge: "سهرة وأراجيل" },
+      items: {
+        breakfast: [
+          { name: "منقوشة حلوم", pair: "قهوة تركية", price: "٣.٥٠", img: "https://images.unsplash.com/photo-1626844131082-256783844137?w=800&auto=format&fit=crop" },
+          { name: "فتة مكدوس", pair: "عصير برتقال", price: "٤.٢٥", img: "https://images.unsplash.com/photo-1594411425883-7c98c1995861?w=800&auto=format&fit=crop" },
+          { name: "قهوة تركية", pair: "كيكة تمر", price: "٣.٠٠", img: "https://images.unsplash.com/photo-1568853730263-0c7edb209673?w=800&auto=format&fit=crop" }
+        ],
+        lunch: [
+          { name: "ريب آي ستيك", pair: "واين أحمر", price: "٢٨.٠٠", img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&auto=format&fit=crop" },
+          { name: "أزور برجر", pair: "موخيتو مدخن", price: "١٤.٠٠", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&auto=format&fit=crop" },
+          { name: "تشيكن ألفيردو", pair: "واين أبيض", price: "١٢.٠٠", img: "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=800&auto=format&fit=crop" }
+        ],
+        lounge: [
+          { name: "أراجيل أزور", pair: "شاي مغربي", price: "١٢.٠٠", img: "https://images.unsplash.com/photo-1527661591475-527312dd65f5?w=800&auto=format&fit=crop" },
+          { name: "سان سباستيان", pair: "لاتيه مثلج", price: "٦.٠٠", img: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=800&auto=format&fit=crop" },
+          { name: "موخيتو", pair: "سلطة فواكه", price: "٥.٠٠", img: "https://images.unsplash.com/photo-1551538827-9c037cb4f32d?w=800&auto=format&fit=crop" }
+        ]
+      },
+      pairingText: "جرب معها:",
+      footer: {
+        powered: "تم التطوير بواسطة",
+        agency: "موقعجو",
+        rights: "© ٢٠٢٥ أزور عمان. جميع الحقوق محفوظة."
+      }
+    }
+  };
+
+  const current = t[lang];
+  const isRTL = lang === 'ar';
+
+  // ANIMATION VARIANTS
+  const fadeInUp = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
+  };
+
+  const staggerContainer = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
+  };
+
+  return (
+    <div 
+      onMouseMove={handleMouseMove}
+      dir={isRTL ? 'rtl' : 'ltr'} 
+      className={`min-h-screen bg-[#111] text-[#e5e5e5] font-sans selection:bg-[#d4af37] selection:text-black relative overflow-x-hidden`}
+    >
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Tajawal:wght@300;400;700;800&family=Montserrat:wght@300;400;600&display=swap');
+        .font-logo { font-family: 'Cinzel', serif; }
+        .font-body-en { font-family: 'Montserrat', sans-serif; }
+        .font-body-ar { font-family: 'Tajawal', sans-serif; }
+        .text-gold { color: #d4af37; }
+        .bg-gold { background-color: #d4af37; }
+        .border-gold { border-color: #d4af37; }
+        .moon-glow { box-shadow: 0 0 60px 20px rgba(212, 175, 55, 0.15); }
+        .perspective-1000 { perspective: 1000px; }
+      `}</style>
+
+      {/* =========================================
+          GLOBAL FANCY NAVBAR (FIXED)
+         ========================================= */}
+      <motion.nav 
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.8 }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-white/5 ${scrolled ? 'bg-[#111]/90 backdrop-blur-md py-3' : 'bg-transparent py-6'}`}
+      >
+        <div className="container mx-auto px-6 flex justify-between items-center">
+           
+           {/* Brand / Logo */}
+           <div className="flex items-center gap-3">
+              <div className="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-black font-bold font-logo text-xs">
+                 A
+              </div>
+              <span className={`font-logo text-lg md:text-xl tracking-widest text-gold ${scrolled ? 'opacity-100' : 'opacity-0 md:opacity-100'} transition-opacity`}>AZURE</span>
+           </div>
+
+           {/* Center Links (Desktop) */}
+           <div className={`hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-widest ${lang === 'ar' ? 'font-body-ar' : 'font-body-en'}`}>
+              <a href="#" className="hover:text-gold transition-colors">{current.menu}</a>
+              <div className="w-1 h-1 bg-white/20 rounded-full"></div>
+              <a href="#" className="hover:text-gold transition-colors">{current.location}</a>
+           </div>
+
+           {/* Actions */}
+           <div className="flex items-center gap-4">
+              <button 
+                onClick={() => setLang(lang === 'en' ? 'ar' : 'en')} 
+                className={`flex items-center gap-2 text-[10px] md:text-xs font-bold uppercase tracking-widest hover:text-gold transition-colors ${lang === 'ar' ? 'font-body-ar' : 'font-body-en'}`}
+              >
+                 <Globe size={14} /> {lang === 'en' ? 'عربي' : 'EN'}
+              </button>
+              
+              <button className={`bg-gold text-black px-5 py-2 rounded-sm text-[10px] md:text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors ${lang === 'ar' ? 'font-body-ar' : 'font-body-en'}`}>
+                 {current.book}
+              </button>
+           </div>
+        </div>
+      </motion.nav>
+
+      {/* =========================================
+          SECTION 1: THE GRAND HEADER
+         ========================================= */}
+      <header className="relative w-full h-[85vh] lg:h-screen flex flex-col items-center justify-center overflow-hidden border-b border-white/5 pt-20">
+         
+         <motion.div 
+            initial={{ scale: 1.1 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 10, repeat: Infinity, repeatType: "reverse" }}
+            className="absolute inset-0 z-0"
+         >
+             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20 z-10"></div>
+             <div className="absolute inset-0 bg-gradient-to-b from-[#111]/80 via-[#111]/60 to-[#111] z-20"></div>
+             <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2000" className="w-full h-full object-cover opacity-40" alt="Azure Atmosphere" />
+         </motion.div>
+
+         <div className="relative z-30 text-center space-y-6 px-4">
+             <motion.div 
+               initial={{ opacity: 0, scale: 0.5 }}
+               animate={{ opacity: 1, scale: 1 }}
+               transition={{ duration: 1.5, ease: "easeOut" }}
+               className="w-24 h-24 mx-auto rounded-full bg-[#d4af37] moon-glow relative mb-8"
+             >
+                <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-40"></div>
+             </motion.div>
+
+             <motion.h1 
+               variants={fadeInUp}
+               initial="hidden"
+               animate="visible"
+               className="font-logo text-6xl md:text-9xl text-gold tracking-widest leading-none drop-shadow-2xl"
+             >
+                AZURE
+             </motion.h1>
+
+             <motion.div 
+               variants={fadeInUp}
+               initial="hidden"
+               animate="visible"
+               transition={{ delay: 0.3 }}
+               className="flex items-center justify-center gap-4 opacity-90"
+             >
+                 <div className="h-[1px] w-12 bg-gold"></div>
+                 <span className="font-body-en text-sm md:text-lg tracking-[0.5em] text-white uppercase">{current.hero_sub}</span>
+                 <div className="h-[1px] w-12 bg-gold"></div>
+             </motion.div>
+         </div>
+
+         <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, y: [0, 10, 0] }}
+            transition={{ delay: 1, duration: 2, repeat: Infinity }}
+            className="absolute bottom-10 left-0 right-0 flex flex-col items-center gap-2 z-30 opacity-60"
+         >
+            <span className={`text-[10px] uppercase tracking-widest ${lang === 'ar' ? 'font-body-ar' : 'font-body-en'}`}>{current.scroll}</span>
+            <ChevronDown className="text-gold" />
+         </motion.div>
+      </header>
+
+
+      {/* =========================================
+          SECTION 2: THE MENU SOLVER
+         ========================================= */}
+      <div className="relative z-20 bg-[#111] py-12 md:py-24">
+         <div className="container mx-auto px-4 md:px-6 grid lg:grid-cols-12 gap-12">
+            
+            {/* LEFT COLUMN: Controls & Menu */}
+            <div className="lg:col-span-5 space-y-8">
+               <div className={lang === 'ar' ? 'font-body-ar' : 'font-body-en'}>
+                  <h2 className="text-3xl text-white mb-4 font-light border-l-4 border-gold pl-4">{current.tagline}</h2>
+                  <p className="text-gray-400 leading-relaxed text-sm">{current.desc}</p>
+               </div>
+
+               {/* CATEGORY TABS */}
+               <div className="flex bg-[#222] p-1 rounded-xl">
+                  {categories.map((cat) => (
+                     <button 
+                       key={cat.id}
+                       onClick={() => { setActiveCategory(cat.id); setExpandedItem(null); }}
+                       className={`flex-1 py-3 rounded-lg text-xs font-bold uppercase tracking-widest transition-all relative ${
+                         activeCategory === cat.id ? 'text-black' : 'text-gray-500 hover:text-gray-300'
+                       } ${lang === 'ar' ? 'font-body-ar' : 'font-body-en'}`}
+                     >
+                        {activeCategory === cat.id && (
+                           <motion.div layoutId="activeTab" className="absolute inset-0 bg-gold rounded-lg shadow-lg shadow-gold/20" />
+                        )}
+                        <span className="relative z-10 flex items-center justify-center gap-2">
+                           {cat.icon} {current.cats[cat.id]}
+                        </span>
+                     </button>
+                  ))}
+               </div>
+
+               {/* DYNAMIC IMAGE BANNER (MOBILE ONLY) */}
+               <div className="lg:hidden w-full h-56 rounded-xl overflow-hidden relative border border-white/10 my-6 shadow-2xl">
+                  <AnimatePresence mode='wait'>
+                     <motion.img 
+                        key={currentImage}
+                        src={currentImage}
+                        initial={{ opacity: 0, scale: 1.1 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.5 }}
+                        className="w-full h-full object-cover"
+                     />
+                  </AnimatePresence>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#111] to-transparent"></div>
+               </div>
+
+               {/* MENU ITEMS LIST */}
+               <motion.div 
+                  variants={staggerContainer}
+                  initial="hidden"
+                  animate="visible"
+                  key={activeCategory}
+                  className="space-y-3"
+               >
+                  {current.items[activeCategory].map((item, idx) => (
+                     <motion.div 
+                       key={idx}
+                       variants={fadeInUp}
+                       onClick={() => {
+                         setExpandedItem(expandedItem === idx ? null : idx);
+                         setCurrentImage(item.img); 
+                       }}
+                       className={`cursor-pointer bg-[#1a1a1a] border border-white/5 rounded-xl overflow-hidden transition-all duration-300 ${expandedItem === idx ? 'border-gold/40 bg-[#222]' : 'hover:border-white/20'}`}
+                     >
+                        <div className="p-4 flex justify-between items-center">
+                           <div>
+                              <p className={`text-sm font-bold text-gray-200 ${lang === 'ar' ? 'font-body-ar' : 'font-body-en'}`}>{item.name}</p>
+                              <p className="text-xs text-gold mt-1">{item.price} JD</p>
+                           </div>
+                           <motion.div animate={{ rotate: expandedItem === idx ? 90 : 0, color: expandedItem === idx ? '#d4af37' : '#6b7280' }}>
+                                <PlusCircle size={18} />
+                           </motion.div>
+                        </div>
+                        
+                        <AnimatePresence>
+                           {expandedItem === idx && (
+                              <motion.div 
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: "auto", opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                className="bg-[#111] border-t border-white/5"
+                              >
+                                 <div className="p-3 flex items-center gap-3">
+                                    <div className="p-2 bg-gold/10 rounded-full text-gold">
+                                       <Wine size={16} />
+                                    </div>
+                                    <div>
+                                       <p className={`text-[10px] text-gray-500 uppercase tracking-widest ${lang === 'ar' ? 'font-body-ar' : 'font-body-en'}`}>{current.pairingText}</p>
+                                       <p className={`text-sm font-bold text-white ${lang === 'ar' ? 'font-body-ar' : 'font-body-en'}`}>{item.pair}</p>
+                                    </div>
+                                 </div>
+                              </motion.div>
+                           )}
+                        </AnimatePresence>
+                     </motion.div>
+                  ))}
+               </motion.div>
+            </div>
+
+            {/* RIGHT COLUMN: 3D IMAGE (DESKTOP) */}
+            <div className="lg:col-span-7 relative h-[600px] hidden lg:block perspective-1000">
+               <AnimatePresence mode='wait'>
+                  <motion.div 
+                    key={currentImage}
+                    initial={{ opacity: 0, rotateY: 10, scale: 0.95 }}
+                    animate={{ opacity: 1, rotateY: 0, scale: 1 }}
+                    exit={{ opacity: 0, rotateY: -10, scale: 0.95 }}
+                    transition={{ duration: 0.6 }}
+                    className="absolute inset-0"
+                    style={{
+                      transformStyle: "preserve-3d",
+                      transform: `rotateY(${mousePosition.x}deg) rotateX(${-mousePosition.y}deg)` 
+                    }}
+                  >
+                     <div className="relative w-full h-full rounded-t-[200px] border border-white/10 overflow-hidden shadow-2xl bg-[#151515]">
+                        <img src={currentImage} alt="Menu Feature" className="w-full h-full object-cover opacity-90" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#111] via-transparent to-transparent opacity-80"></div>
+                        <div className="absolute bottom-12 right-12 bg-black/60 backdrop-blur-md p-6 rounded-2xl border border-gold/30">
+                           <div className="flex items-center gap-4 text-gold">
+                              <Star fill="currentColor" size={20} />
+                              <span className={`text-lg font-bold text-white ${lang === 'ar' ? 'font-body-ar' : 'font-body-en'}`}>{current.cats[activeCategory]}</span>
+                           </div>
+                        </div>
+                     </div>
+                  </motion.div>
+               </AnimatePresence>
+            </div>
+         </div>
+      </div>
+
+      {/* =========================================
+          SECTION 3: THE MAWQEIJO FOOTER
+         ========================================= */}
+      <footer className="bg-[#050505] border-t border-white/5 pt-16 pb-8 relative z-20">
+         <div className="container mx-auto px-6">
+            
+            {/* Top Footer: Brand & Socials */}
+            <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-8">
+               <div className="text-center md:text-left">
+                  <h2 className="font-logo text-3xl text-gold mb-2">AZURE</h2>
+                  <p className="text-gray-500 text-xs uppercase tracking-widest">{current.hero_sub}</p>
+               </div>
+               
+               <div className="flex gap-6 text-gray-400">
+                  <a href="#" className="hover:text-gold transition-colors"><Instagram size={20} /></a>
+                  <a href="#" className="hover:text-gold transition-colors"><Facebook size={20} /></a>
+                  <a href="#" className="hover:text-gold transition-colors"><MapPin size={20} /></a>
+                  <a href="#" className="hover:text-gold transition-colors"><Phone size={20} /></a>
+               </div>
+            </div>
+
+            {/* Divider */}
+            <div className="w-full h-px bg-white/5 mb-8"></div>
+
+            {/* Bottom Footer: Copyright & MAWQEIJO Signature */}
+            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+               <p className={`text-[10px] text-gray-600 uppercase tracking-wider ${lang === 'ar' ? 'font-body-ar' : 'font-body-en'}`}>
+                  {current.footer.rights}
+               </p>
+
+               <div className="flex items-center gap-2 group cursor-pointer">
+                  <span className={`text-[10px] text-gray-600 uppercase tracking-widest group-hover:text-gray-400 transition-colors ${lang === 'ar' ? 'font-body-ar' : 'font-body-en'}`}>
+                     {current.footer.powered}
+                  </span>
+                  <div className="px-3 py-1 bg-white/5 border border-white/5 rounded text-[10px] font-bold text-gold tracking-[0.2em] uppercase group-hover:bg-gold group-hover:text-black transition-all font-body-en">
+                     {current.footer.agency}
+                  </div>
+               </div>
+            </div>
+         </div>
+      </footer>
+
+    </div>
+  );
+};
+
+export default AzureHero;
