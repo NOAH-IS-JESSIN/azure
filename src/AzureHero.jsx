@@ -27,9 +27,9 @@ const AzureHero = () => {
 
   // CATEGORY DEFAULTS
   const categories = [
-    { id: 'breakfast', icon: <Sun size={20} />, defaultImg: "https://images.unsplash.com/photo-1542846468-f06bb82b8288?w=1200&auto=format&fit=crop&q=80" },
-    { id: 'lunch', icon: <Utensils size={20} />, defaultImg: "https://images.unsplash.com/photo-1544025162-d76690b6d012?w=1200&auto=format&fit=crop&q=80" },
-    { id: 'lounge', icon: <Moon size={20} />, defaultImg: "https://images.unsplash.com/photo-1510076857177-7470076d4098?w=1200&auto=format&fit=crop&q=80" },
+    { id: 'breakfast', icon: <Sun size={20} />, defaultImg: "https://images.unsplash.com/photo-1662038271111-5b1c0b4157e8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8YnJlYWtmYXN0JTIwdGFibGV8ZW58MHx8MHx8fDA%3D" },
+    { id: 'lunch', icon: <Utensils size={20} />, defaultImg: "https://images.unsplash.com/photo-1662982692115-743f9e716b98?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTAzfHxkaW5pbmd8ZW58MHx8MHx8fDA%3D" },
+    { id: 'lounge', icon: <Moon size={20} />, defaultImg: "https://instagram.fadj1-1.fna.fbcdn.net/v/t51.75761-15/513808524_18115647556487092_8429175769933326630_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ig_cache_key=MzY2MjMyMDgyMzYwODc0NjkyNQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjEzNDd4MTY3OS5zZHIuQzMifQ%3D%3D&_nc_ohc=PbovKndqU3gQ7kNvwEr-8z5&_nc_oc=AdnY7VFqOOy0PrgsuBQl_vr4FsoPEnw7SkPKDV0YD3x8Ggs7JvDV3uQTib_2LVp0S2U&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fadj1-1.fna&_nc_gid=MmhV-rsWf30vy9Vz5AAeLw&oh=00_Afq9uA9cU4T3QnS7UgY03pdatcaCf70oigH1VMdlZr1RDg&oe=69653048" },
   ];
 
   useEffect(() => {
