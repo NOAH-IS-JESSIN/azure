@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Globe, Moon, Sun, Utensils, Wine, PlusCircle, Star, ChevronDown, Phone, Instagram, Facebook } from 'lucide-react';
+import { MapPin, Globe, Moon, Sun, Utensils, Wine, PlusCircle, MinusCircle, Star, ChevronDown, Phone, Instagram, Facebook, Calendar, Clock, Users, X, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const AzureHero = () => {
@@ -8,6 +8,11 @@ const AzureHero = () => {
   const [lang, setLang] = useState('en');
   const [currentImage, setCurrentImage] = useState(""); 
   const [scrolled, setScrolled] = useState(false);
+  
+  // --- BOOKING STATE ---
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [bookingStatus, setBookingStatus] = useState('idle'); // idle, loading, success
+  const [guests, setGuests] = useState(2);
 
   // Handle Scroll for Navbar Styling
   useEffect(() => {
@@ -37,6 +42,15 @@ const AzureHero = () => {
     setCurrentImage(cat.defaultImg);
   }, [activeCategory]);
 
+  const handleBookingSubmit = (e) => {
+    e.preventDefault();
+    setBookingStatus('loading');
+    // Simulate API call
+    setTimeout(() => {
+        setBookingStatus('success');
+    }, 2000);
+  };
+
   const t = {
     en: {
       location: "Sweifih, Amman",
@@ -47,6 +61,23 @@ const AzureHero = () => {
       desc: "Experience Amman's skyline with unmatched elegance.",
       scroll: "Scroll to Explore",
       cats: { breakfast: "Morning", lunch: "Dining", lounge: "Lounge" },
+      pairingText: "Chef recommends pairing with:",
+      footer: {
+        powered: "Powered by",
+        agency: "Mawqeijo",
+        rights: "© 2025 Azure Amman. All rights reserved."
+      },
+      form: {
+        title: "Reserve Your Table",
+        name: "Full Name",
+        phone: "Phone Number",
+        date: "Date",
+        time: "Time",
+        guests: "Guests",
+        btn: "Confirm Request",
+        success: "Reservation Received",
+        successSub: "We will contact you shortly to confirm."
+      },
       items: {
         breakfast: [
           { name: "Halloumi Manakish", pair: "Turkish Coffee", price: "3.50", img: "https://bistrobadia.de/wp-content/uploads/2022/07/manakish-halloumi-tomate-1.jpg" },
@@ -63,12 +94,6 @@ const AzureHero = () => {
           { name: "San Sebastian", pair: "Iced Latte", price: "6.00", img: "https://media.istockphoto.com/id/1837318602/photo/san-sebastian-cheesecake-close-up-photo.jpg?s=612x612&w=0&k=20&c=U3txjb-p5woNhzvzBtK8dDJnWYqasiRgGFV7pB6aauU=" },
           { name: "Mojito", pair: "Fruit Platter", price: "5.00", img: "https://images.unsplash.com/photo-1546171753-97d7676e4602?w=500&auto=format&fit=crop" }
         ]
-      },
-      pairingText: "Chef recommends pairing with:",
-      footer: {
-        powered: "Powered by",
-        agency: "Mawqeijo",
-        rights: "© 2025 Azure Amman. All rights reserved."
       }
     },
     ar: {
@@ -80,11 +105,28 @@ const AzureHero = () => {
       desc: "عيش أجواء عمان من فوق بمستوى ثاني.",
       scroll: "اكتشف المنيو",
       cats: { breakfast: "ترويقة", lunch: "غدا وعشا", lounge: "سهرة وأراجيل" },
+      pairingText: "جرب معها:",
+      footer: {
+        powered: "تم التطوير بواسطة",
+        agency: "موقعجو",
+        rights: "© ٢٠٢٥ أزور عمان. جميع الحقوق محفوظة."
+      },
+      form: {
+        title: "احجز طاولتك",
+        name: "الاسم الكامل",
+        phone: "رقم الهاتف",
+        date: "التاريخ",
+        time: "الوقت",
+        guests: "الضيوف",
+        btn: "تأكيد الحجز",
+        success: "تم استلام الطلب",
+        successSub: "سنتواصل معك قريباً للتأكيد."
+      },
       items: {
         breakfast: [
-          { name: "منقوشة حلوم", pair: "قهوة تركية", price: "٣.٥٠", img: "https://images.unsplash.com/photo-1626844131082-256783844137?w=800&auto=format&fit=crop" },
-          { name: "فتة مكدوس", pair: "عصير برتقال", price: "٤.٢٥", img: "https://images.unsplash.com/photo-1594411425883-7c98c1995861?w=800&auto=format&fit=crop" },
-          { name: "قهوة تركية", pair: "كيكة تمر", price: "٣.٠٠", img: "https://images.unsplash.com/photo-1568853730263-0c7edb209673?w=800&auto=format&fit=crop" }
+          { name: "منقوشة حلوم", pair: "قهوة تركية", price: "٣.٥٠", img: "https://bistrobadia.de/wp-content/uploads/2022/07/manakish-halloumi-tomate-1.jpg" },
+          { name: "فتة مكدوس", pair: "عصير برتقال", price: "٤.٢٥", img: "https://tiffinandteaofficial.com/wp-content/uploads/2024/07/281122_71-2.jpg" },
+          { name: "قهوة تركية", pair: "كيكة تمر", price: "٣.٠٠", img: "https://images.unsplash.com/photo-1661685249316-a06e692e1cb2?w=500&auto=format&fit=crop" }
         ],
         lunch: [
           { name: "ريب آي ستيك", pair: "واين أحمر", price: "٢٨.٠٠", img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&auto=format&fit=crop" },
@@ -92,16 +134,10 @@ const AzureHero = () => {
           { name: "تشيكن ألفيردو", pair: "واين أبيض", price: "١٢.٠٠", img: "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=800&auto=format&fit=crop" }
         ],
         lounge: [
-          { name: "أراجيل أزور", pair: "شاي مغربي", price: "١٢.٠٠", img: "https://images.unsplash.com/photo-1527661591475-527312dd65f5?w=800&auto=format&fit=crop" },
-          { name: "سان سباستيان", pair: "لاتيه مثلج", price: "٦.٠٠", img: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=800&auto=format&fit=crop" },
-          { name: "موخيتو", pair: "سلطة فواكه", price: "٥.٠٠", img: "https://images.unsplash.com/photo-1551538827-9c037cb4f32d?w=800&auto=format&fit=crop" }
+          { name: "أراجيل أزور", pair: "شاي مغربي", price: "١٢.٠٠", img: "https://images.unsplash.com/photo-1662805522314-d316b95046b1?w=500&auto=format&fit=crop" },
+          { name: "سان سباستيان", pair: "لاتيه مثلج", price: "٦.٠٠", img: "https://media.istockphoto.com/id/1837318602/photo/san-sebastian-cheesecake-close-up-photo.jpg?s=612x612&w=0&k=20&c=U3txjb-p5woNhzvzBtK8dDJnWYqasiRgGFV7pB6aauU=" },
+          { name: "موخيتو", pair: "سلطة فواكه", price: "٥.٠٠", img: "https://images.unsplash.com/photo-1546171753-97d7676e4602?w=500&auto=format&fit=crop" }
         ]
-      },
-      pairingText: "جرب معها:",
-      footer: {
-        powered: "تم التطوير بواسطة",
-        agency: "موقعجو",
-        rights: "© ٢٠٢٥ أزور عمان. جميع الحقوق محفوظة."
       }
     }
   };
@@ -136,6 +172,7 @@ const AzureHero = () => {
         .border-gold { border-color: #d4af37; }
         .moon-glow { box-shadow: 0 0 60px 20px rgba(212, 175, 55, 0.15); }
         .perspective-1000 { perspective: 1000px; }
+        input::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
       `}</style>
 
       {/* =========================================
@@ -148,7 +185,7 @@ const AzureHero = () => {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-white/5 ${scrolled ? 'bg-[#111]/90 backdrop-blur-md py-3' : 'bg-transparent py-6'}`}
       >
         <div className="container mx-auto px-6 flex justify-between items-center">
-           
+            
            {/* Brand / Logo */}
            <div className="flex items-center gap-3">
               <div className="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-black font-bold font-logo text-xs">
@@ -173,7 +210,10 @@ const AzureHero = () => {
                  <Globe size={14} /> {lang === 'en' ? 'عربي' : 'EN'}
               </button>
               
-              <button className={`bg-gold text-black px-5 py-2 rounded-sm text-[10px] md:text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors ${lang === 'ar' ? 'font-body-ar' : 'font-body-en'}`}>
+              <button 
+                onClick={() => setIsBookingOpen(true)}
+                className={`bg-gold text-black px-5 py-2 rounded-sm text-[10px] md:text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors ${lang === 'ar' ? 'font-body-ar' : 'font-body-en'}`}
+              >
                  {current.book}
               </button>
            </div>
@@ -414,6 +454,112 @@ const AzureHero = () => {
             </div>
          </div>
       </footer>
+
+      {/* =========================================
+          INTERACTIVE BOOKING MODAL
+         ========================================= */}
+      <AnimatePresence>
+         {isBookingOpen && (
+            <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+               {/* Backdrop */}
+               <motion.div 
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setIsBookingOpen(false)}
+                  className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+               />
+
+               {/* Modal */}
+               <motion.div 
+                  initial={{ y: 50, opacity: 0, scale: 0.95 }}
+                  animate={{ y: 0, opacity: 1, scale: 1 }}
+                  exit={{ y: 50, opacity: 0, scale: 0.95 }}
+                  className="relative w-full max-w-md bg-[#1a1a1a] border border-gold/30 shadow-2xl overflow-hidden rounded-sm"
+               >
+                   {/* Modal Close */}
+                   <button 
+                     onClick={() => setIsBookingOpen(false)}
+                     className="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors z-20"
+                   >
+                       <X size={20} />
+                   </button>
+
+                   {/* Modal Content */}
+                   <div className={`p-8 ${lang === 'ar' ? 'font-body-ar' : 'font-body-en'}`}>
+                       
+                       {bookingStatus === 'success' ? (
+                           <div className="flex flex-col items-center justify-center py-12 text-center space-y-4">
+                               <motion.div 
+                                 initial={{ scale: 0 }} animate={{ scale: 1 }}
+                                 className="w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center text-gold"
+                               >
+                                   <Check size={32} />
+                               </motion.div>
+                               <h3 className="text-2xl font-bold text-white">{current.form.success}</h3>
+                               <p className="text-gray-400 text-sm max-w-xs">{current.form.successSub}</p>
+                               <button 
+                                 onClick={() => { setIsBookingOpen(false); setBookingStatus('idle'); }}
+                                 className="mt-6 text-xs uppercase tracking-widest text-gold hover:text-white border-b border-gold pb-1"
+                               >
+                                  {lang === 'en' ? 'Close' : 'إغلاق'}
+                               </button>
+                           </div>
+                       ) : (
+                           <>
+                             <div className="text-center mb-8">
+                                <h3 className="text-2xl font-bold text-white mb-2">{current.form.title}</h3>
+                                <div className="h-[2px] w-12 bg-gold mx-auto"></div>
+                             </div>
+
+                             <form onSubmit={handleBookingSubmit} className="space-y-5">
+                                 {/* Inputs */}
+                                 <div className="space-y-1">
+                                    <label className="text-[10px] uppercase tracking-widest text-gray-500">{current.form.name}</label>
+                                    <input type="text" required className="w-full bg-[#111] border-b border-white/20 text-white p-3 text-sm focus:border-gold outline-none transition-colors" />
+                                 </div>
+
+                                 <div className="space-y-1">
+                                    <label className="text-[10px] uppercase tracking-widest text-gray-500">{current.form.phone}</label>
+                                    <input type="tel" required className="w-full bg-[#111] border-b border-white/20 text-white p-3 text-sm focus:border-gold outline-none transition-colors" />
+                                 </div>
+
+                                 <div className="grid grid-cols-2 gap-4">
+                                    <div className="space-y-1">
+                                        <label className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-gray-500"><Calendar size={12}/> {current.form.date}</label>
+                                        <input type="date" required className="w-full bg-[#111] border-b border-white/20 text-white p-3 text-sm focus:border-gold outline-none transition-colors" />
+                                    </div>
+                                    <div className="space-y-1">
+                                        <label className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-gray-500"><Clock size={12}/> {current.form.time}</label>
+                                        <input type="time" required className="w-full bg-[#111] border-b border-white/20 text-white p-3 text-sm focus:border-gold outline-none transition-colors" />
+                                    </div>
+                                 </div>
+
+                                 {/* Guests Stepper */}
+                                 <div className="space-y-2 pt-2">
+                                     <label className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-gray-500"><Users size={12}/> {current.form.guests}</label>
+                                     <div className="flex items-center justify-between bg-[#111] p-3 border-b border-white/20">
+                                         <button type="button" onClick={() => setGuests(Math.max(1, guests - 1))} className="text-gray-400 hover:text-white"><MinusCircle size={20}/></button>
+                                         <span className="text-white font-bold">{guests}</span>
+                                         <button type="button" onClick={() => setGuests(guests + 1)} className="text-gold hover:text-white"><PlusCircle size={20}/></button>
+                                     </div>
+                                 </div>
+
+                                 <button 
+                                   type="submit" 
+                                   disabled={bookingStatus === 'loading'}
+                                   className="w-full bg-gold text-black font-bold uppercase tracking-widest py-4 mt-4 hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                 >
+                                     {bookingStatus === 'loading' ? (lang === 'en' ? 'Processing...' : 'جاري الحجز...') : current.form.btn}
+                                 </button>
+                             </form>
+                           </>
+                       )}
+                   </div>
+               </motion.div>
+            </div>
+         )}
+      </AnimatePresence>
 
     </div>
   );
